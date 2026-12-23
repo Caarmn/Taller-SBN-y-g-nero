@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taller SbN y Género | Inscripción y Evaluación Inicial (PRE)</title>
+  <title>Taller SbN y Género | Inscripción y Evaluación Inicial</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -57,7 +57,7 @@
         ¿Cómo integrar el enfoque de género responsivo en proyectos de Soluciones basadas en la Naturaleza (SbN)?
       </h1>
       <p class="mt-2 text-slate-200 text-sm sm:text-base max-w-2xl">
-        Completa tu registro y la breve evaluación inicial (PRE) para confirmar tu participación.
+        Banco Interamericano de Desarrollo<br>Completa tu registro y la breve evaluación inicial para confirmar tu participación.
       </p>
     </div>
   </header>
@@ -82,7 +82,7 @@
           <div id="step2Badge" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">2</div>
           <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Parte 2</p>
-            <p class="text-sm font-medium text-slate-500" id="step2Label">Evaluación inicial (PRE)</p>
+            <p class="text-sm font-medium text-slate-500" id="step2Label">Evaluación inicial</p>
           </div>
         </div>
       </div>
@@ -290,7 +290,7 @@
         <div class="flex justify-end pt-2">
           <button type="button" id="btnNext"
             class="inline-flex items-center gap-2 bg-institutional-900 hover:bg-institutional-800 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors cursor-pointer">
-            <span>Continuar a Evaluación inicial (PRE)</span>
+            <span>Continuar a Evaluación inicial</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
@@ -298,10 +298,10 @@
         </div>
       </section>
 
-      <!-- ==================== PARTE 2: EVALUACIÓN INICIAL (PRE) ==================== -->
+      <!-- ==================== PARTE 2: EVALUACIÓN INICIAL ==================== -->
       <section id="step2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
         <div class="border-b border-slate-100 pb-4">
-          <h2 class="text-xl font-bold text-institutional-900">Parte 2. Evaluación inicial (PRE)</h2>
+          <h2 class="text-xl font-bold text-institutional-900">Parte 2. Evaluación inicial</h2>
           <p class="text-sm text-slate-500 mt-1">No hay respuestas correctas o incorrectas; nos ayuda a adaptar el taller.</p>
         </div>
 
@@ -357,7 +357,7 @@
           <p class="text-xs text-slate-500 mb-4">Selecciona una opción en cada una de las 8 filas.</p>
 
           <div class="space-y-3" id="gridContainer">
-            <!-- Las 8 filas se generan por JS para mantener el código limpio y exacto -->
+            <!-- Las 8 filas se generan por JS -->
           </div>
         </div>
 
@@ -390,14 +390,8 @@
         </div>
         <h2 class="text-2xl font-bold text-institutional-900">¡Registro y evaluación enviados!</h2>
         <p class="text-slate-600 max-w-lg mx-auto text-sm sm:text-base">
-          Gracias por completar tu inscripción y evaluación inicial (PRE) para el taller del <strong>19 de enero de 2027 (9:30 h CDMX)</strong>. Tus respuestas se han registrado correctamente.
+          Gracias por completar tu inscripción y evaluación inicial para el taller del <strong>19 de enero de 2027 (9:30 h CDMX)</strong>. Tus respuestas se han registrado correctamente.
         </p>
-        <div class="pt-4">
-          <button type="button" id="btnReset"
-            class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer">
-            Enviar otra respuesta
-          </button>
-        </div>
       </section>
     </form>
   </main>
@@ -460,7 +454,6 @@
     const btnBack = document.getElementById("btnBack");
     const btnSubmit = document.getElementById("btnSubmit");
     const submitText = document.getElementById("submitText");
-    const btnReset = document.getElementById("btnReset");
     const form = document.getElementById("workshopForm");
 
     function showError(msg) {
@@ -586,27 +579,10 @@
         stepSuccess.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        showError("Ocurrió un problema de conexión al enviar tus respuestas. Inténtalo de nuevo.");
-      } finally {
         btnSubmit.disabled = false;
         submitText.textContent = "Enviar inscripción y evaluación";
+        showError("Ocurrió un problema al enviar tus respuestas. Por favor verifica tu conexión e inténtalo de nuevo.");
       }
-    });
-
-    // Reiniciar formulario
-    btnReset.addEventListener("click", () => {
-      form.reset();
-      hideError();
-      stepSuccess.classList.add("hidden");
-      progressBar.classList.remove("hidden");
-      step1.classList.remove("hidden");
-      step2.classList.add("hidden");
-      progressFill.style.width = "50%";
-      step2Badge.classList.add("bg-slate-200", "text-slate-600");
-      step2Badge.classList.remove("bg-nature-700", "text-white");
-      step2Label.classList.add("text-slate-500");
-      step2Label.classList.remove("text-slate-900");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   </script>
 </body>
