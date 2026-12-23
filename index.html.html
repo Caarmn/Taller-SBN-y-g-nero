@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller SbN y Género | Inscripción y Evaluación Inicial (PRE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            institutional: {
+              900: '#0b2545',
+              800: '#133c55',
+              700: '#1d4e68',
+              100: '#e6eff5',
+              50: '#f4f8fb'
+            },
+            nature: {
+              800: '#1b5e43',
+              700: '#247352',
+              600: '#2e8b64',
+              100: '#e6f4ee',
+              50: '#f2faf6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .option-card:has(input:checked) {
+      border-color: #133c55;
+      background-color: #f4f8fb;
+      box-shadow: 0 0 0 1px #133c55;
+    }
+    .grid-cell-label:has(input:checked) {
+      background-color: #1b5e43;
+      color: #ffffff;
+      border-color: #1b5e43;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Encabezado -->
+  <header class="bg-gradient-to-r from-institutional-900 via-institutional-800 to-nature-800 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+      <div class="inline-flex items-center gap-2 bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3 backdrop-blur-sm">
+        <span>Taller Virtual</span>
+        <span>•</span>
+        <span>19 de enero de 2027 · 9:30 h (CDMX)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight">
+        ¿Cómo integrar el enfoque de género responsivo en proyectos de Soluciones basadas en la Naturaleza (SbN)?
+      </h1>
+      <p class="mt-2 text-slate-200 text-sm sm:text-base max-w-2xl">
+        Completa tu registro y la breve evaluación inicial (PRE) para confirmar tu participación.
+      </p>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Indicador de progreso -->
+    <div id="progressBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="step1Badge" class="w-8 h-8 rounded-full bg-institutional-900 text-white flex items-center justify-center text-sm font-bold">1</div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-institutional-800">Parte 1</p>
+            <p class="text-sm font-medium text-slate-900">Inscripción</p>
+          </div>
+        </div>
+        <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden mx-2">
+          <div id="progressFill" class="h-full bg-nature-700 w-1/2 transition-all duration-300"></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="step2Badge" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">2</div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Parte 2</p>
+            <p class="text-sm font-medium text-slate-500" id="step2Label">Evaluación inicial (PRE)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner de error visible si falta algún campo -->
+    <div id="errorBanner" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-sm shadow-sm">
+      <p class="font-semibold" id="errorTitle">Por favor revisa los campos obligatorios (*)</p>
+      <p id="errorMessage" class="mt-1"></p>
+    </div>
+
+    <!-- Formulario -->
+    <form id="workshopForm" novalidate class="space-y-6">
+
+      <!-- ==================== PARTE 1: INSCRIPCIÓN ==================== -->
+      <section id="step1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl font-bold text-institutional-900">Parte 1. Inscripción</h2>
+          <p class="text-sm text-slate-500 mt-1">Los campos marcados con <span class="text-red-500 font-bold">*</span> son obligatorios.</p>
+        </div>
+
+        <!-- 1. Nombre y apellido -->
+        <div>
+          <label for="nombre" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            1. Nombre y apellido <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana María López"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800 focus:border-institutional-800" />
+        </div>
+
+        <!-- 2. Correo electrónico -->
+        <div>
+          <label for="correo" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            2. Correo electrónico <span class="text-red-500">*</span>
+          </label>
+          <input type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800 focus:border-institutional-800" />
+          <p class="text-xs text-slate-500 mt-1">Se utilizará para enviar el enlace del taller y vincular esta evaluación con la evaluación final.</p>
+        </div>
+
+        <!-- 3. Sexo -->
+        <fieldset>
+          <legend class="block text-sm font-semibold text-slate-800 mb-2">
+            3. Sexo <span class="text-red-500">*</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="sexo" value="Mujer" class="accent-institutional-900" />
+              <span>Mujer</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="sexo" value="Hombre" class="accent-institutional-900" />
+              <span>Hombre</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="sexo" value="Otro" class="accent-institutional-900" />
+              <span>Otro</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="sexo" value="Prefiero no responder" class="accent-institutional-900" />
+              <span>Prefiero no responder</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 4. Pueblo indígena -->
+        <fieldset>
+          <legend class="block text-sm font-semibold text-slate-800 mb-2">
+            4. ¿Pertenece a un pueblo indígena? <span class="text-slate-400 font-normal">(opcional)</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="pueblo_indigena" value="Sí" class="accent-institutional-900" />
+              <span>Sí</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="pueblo_indigena" value="No" class="accent-institutional-900" />
+              <span>No</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="pueblo_indigena" value="Prefiero no responder" class="accent-institutional-900" />
+              <span>Prefiero no responder</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 5. Discapacidad -->
+        <fieldset>
+          <legend class="block text-sm font-semibold text-slate-800 mb-2">
+            5. ¿Es una persona con discapacidad? <span class="text-slate-400 font-normal">(opcional)</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="discapacidad" value="Sí" class="accent-institutional-900" />
+              <span>Sí</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="discapacidad" value="No" class="accent-institutional-900" />
+              <span>No</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="discapacidad" value="Prefiero no responder" class="accent-institutional-900" />
+              <span>Prefiero no responder</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 6. Ajustes -->
+        <div>
+          <label for="ajustes" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            6. ¿Necesita algún ajuste para participar en el taller? <span class="text-slate-400 font-normal">(opcional)</span>
+          </label>
+          <input type="text" id="ajustes" name="ajustes" placeholder="Ej. Subtítulos, interpretación, o escribe 'No'"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800 focus:border-institutional-800" />
+        </div>
+
+        <!-- 7. Institución -->
+        <div>
+          <label for="institucion" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            7. Institución u organización <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="institucion" name="institucion" placeholder="Nombre de tu institución, dependencia u organización"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800 focus:border-institutional-800" />
+        </div>
+
+        <!-- 8. Tipo de institución -->
+        <fieldset>
+          <legend class="block text-sm font-semibold text-slate-800 mb-2">
+            8. Tipo de institución <span class="text-red-500">*</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="tipo_institucion" value="Gobierno federal" class="accent-institutional-900" />
+              <span>Gobierno federal</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="tipo_institucion" value="Gobierno estatal" class="accent-institutional-900" />
+              <span>Gobierno estatal</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="tipo_institucion" value="Gobierno municipal" class="accent-institutional-900" />
+              <span>Gobierno municipal</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="tipo_institucion" value="Equipo consultor" class="accent-institutional-900" />
+              <span>Equipo consultor</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="tipo_institucion" value="BID" class="accent-institutional-900" />
+              <span>BID</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="tipo_institucion" value="Otra" class="accent-institutional-900" />
+              <span>Otra</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 9. Cargo o profesión -->
+        <div>
+          <label for="cargo" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            9. Cargo o profesión <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="cargo" name="cargo" placeholder="Ej. Arquitecta, Especialista ambiental, Director/a"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800 focus:border-institutional-800" />
+        </div>
+
+        <!-- 10. Nivel de decisión -->
+        <fieldset>
+          <legend class="block text-sm font-semibold text-slate-800 mb-2">
+            10. ¿Cuál es su nivel de decisión en su institución u organización? <span class="text-red-500">*</span>
+          </legend>
+          <div class="space-y-2">
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="nivel_decision" value="Directivo: define políticas, programas o presupuesto" class="accent-institutional-900" />
+              <span>Directivo: define políticas, programas o presupuesto</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="nivel_decision" value="Mando medio o coordinación: coordina equipos o proyectos" class="accent-institutional-900" />
+              <span>Mando medio o coordinación: coordina equipos o proyectos</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="nivel_decision" value="Técnico u operativo: ejecuta o da seguimiento" class="accent-institutional-900" />
+              <span>Técnico u operativo: ejecuta o da seguimiento</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="nivel_decision" value="Otro" class="accent-institutional-900" />
+              <span>Otro</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 11. Consentimiento -->
+        <div class="bg-nature-50 border border-nature-100 rounded-xl p-4">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="consentimiento" name="consentimiento" value="Acepto"
+              class="mt-0.5 w-4 h-4 rounded accent-nature-700" />
+            <span class="text-sm text-slate-800">
+              <strong>11. Acepto</strong> que mis datos se usen para el registro del taller y los informes del programa, de forma agregada. <span class="text-red-500">*</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Botón Continuar -->
+        <div class="flex justify-end pt-2">
+          <button type="button" id="btnNext"
+            class="inline-flex items-center gap-2 bg-institutional-900 hover:bg-institutional-800 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors cursor-pointer">
+            <span>Continuar a Evaluación inicial (PRE)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== PARTE 2: EVALUACIÓN INICIAL (PRE) ==================== -->
+      <section id="step2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl font-bold text-institutional-900">Parte 2. Evaluación inicial (PRE)</h2>
+          <p class="text-sm text-slate-500 mt-1">No hay respuestas correctas o incorrectas; nos ayuda a adaptar el taller.</p>
+        </div>
+
+        <!-- PRE 1 -->
+        <div>
+          <label for="pre_experiencia" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            1. ¿Cuál ha sido su experiencia al integrar el enfoque de género en proyectos? <span class="text-slate-400 font-normal">(opcional)</span>
+          </label>
+          <textarea id="pre_experiencia" name="pre_experiencia" rows="2" placeholder="Escribe brevemente tu experiencia..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800"></textarea>
+        </div>
+
+        <!-- PRE 2 -->
+        <div>
+          <label for="pre_sentimientos" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            2. ¿Cómo se siente actualmente al integrar el enfoque de género en proyectos de SbN? <span class="text-slate-400 font-normal">(opcional)</span>
+          </label>
+          <textarea id="pre_sentimientos" name="pre_sentimientos" rows="2" placeholder="Ej. Con curiosidad, con dudas, con seguridad..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800"></textarea>
+        </div>
+
+        <!-- PRE 3 -->
+        <div>
+          <label for="pre_necesidades" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            3. ¿Qué necesita para integrar mejor el enfoque de género en su trabajo? <span class="text-slate-400 font-normal">(opcional)</span>
+          </label>
+          <textarea id="pre_necesidades" name="pre_necesidades" rows="2" placeholder="Ej. Herramientas prácticas, indicadores, casos de estudio..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-institutional-800"></textarea>
+        </div>
+
+        <!-- PRE 4 -->
+        <fieldset>
+          <legend class="block text-sm font-semibold text-slate-800 mb-2">
+            4. ¿Ha participado anteriormente en alguna capacitación sobre género y medio ambiente / SbN? <span class="text-red-500">*</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-md">
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="pre_capacitacion" value="Sí" class="accent-institutional-900" />
+              <span>Sí</span>
+            </label>
+            <label class="option-card flex items-center gap-2.5 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="radio" name="pre_capacitacion" value="No" class="accent-institutional-900" />
+              <span>No</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Cuadrícula 8 filas -->
+        <div class="pt-2">
+          <p class="text-sm font-semibold text-slate-800 mb-1">
+            5. En una escala de <em>Bajo</em>, <em>Moderado</em> o <em>Alto</em>, ¿qué nivel de conocimiento o seguridad siente actualmente en cada tema? <span class="text-red-500">*</span>
+          </p>
+          <p class="text-xs text-slate-500 mb-4">Selecciona una opción en cada una de las 8 filas.</p>
+
+          <div class="space-y-3" id="gridContainer">
+            <!-- Las 8 filas se generan por JS para mantener el código limpio y exacto -->
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button type="button" id="btnBack"
+            class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium px-5 py-3 rounded-xl transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Volver a Inscripción</span>
+          </button>
+
+          <button type="submit" id="btnSubmit"
+            class="inline-flex items-center justify-center gap-2 bg-nature-700 hover:bg-nature-800 text-white font-semibold px-7 py-3 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60">
+            <span id="submitText">Enviar inscripción y evaluación</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== CONFIRMACIÓN ==================== -->
+      <section id="stepSuccess" class="hidden bg-white rounded-2xl shadow-sm border border-nature-100 p-8 sm:p-10 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-nature-100 text-nature-700 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-institutional-900">¡Registro y evaluación enviados!</h2>
+        <p class="text-slate-600 max-w-lg mx-auto text-sm sm:text-base">
+          Gracias por completar tu inscripción y evaluación inicial (PRE) para el taller del <strong>19 de enero de 2027 (9:30 h CDMX)</strong>. Tus respuestas se han registrado correctamente.
+        </p>
+        <div class="pt-4">
+          <button type="button" id="btnReset"
+            class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer">
+            Enviar otra respuesta
+          </button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="bg-institutional-900 text-slate-300 text-xs py-5 mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      Taller virtual: Soluciones basadas en la Naturaleza (SbN) con enfoque de género responsivo · Conectado con Google Sheets
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN EXACTA DE TU GOOGLE FORM (YA CONECTADA)
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzn-F4Itr6f7TWVpP4Zb533jMF_rDvQCBcKTtUJ4mzUoMSKxaQI4jRjodnIIZNrlf80/exec";
+
+    const GRID_ROWS = [
+      { key: "pre_grid_1", label: "Identificar normas, políticas y planes que vinculan género y SbN." },
+      { key: "pre_grid_2", label: "Promover la participación de mujeres en comités, consejos y mesas técnicas." },
+      { key: "pre_grid_3", label: "Reconocer la situación de las mujeres en el territorio y las barreras que enfrentan." },
+      { key: "pre_grid_4", label: "Valorar e incorporar los saberes de las mujeres en el diseño de proyectos." },
+      { key: "pre_grid_5", label: "Analizar cómo una SbN puede beneficiar o perjudicar de forma diferenciada a mujeres y hombres." },
+      { key: "pre_grid_6", label: "Definir al menos un indicador de género con responsables y presupuesto." },
+      { key: "pre_grid_7", label: "Proponer una acción concreta para reducir una brecha de género en un proyecto." },
+      { key: "pre_grid_8", label: "Explicar por qué el enfoque de género influye en los resultados y sostenibilidad de las SbN." }
+    ];
+
+    // Renderizar las 8 filas de la cuadrícula
+    const gridContainer = document.getElementById("gridContainer");
+    GRID_ROWS.forEach((row, idx) => {
+      const div = document.createElement("div");
+      div.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+      div.innerHTML = `
+        <p class="text-sm text-slate-800 sm:pr-4">
+          <span class="font-semibold text-institutional-900">${idx + 1}.</span> ${row.label}
+        </p>
+        <div class="flex items-center gap-2 shrink-0">
+          ${["Bajo", "Moderado", "Alto"].map(val => `
+            <label class="grid-cell-label cursor-pointer border border-slate-300 bg-white hover:bg-slate-100 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors">
+              <input type="radio" name="${row.key}" value="${val}" class="sr-only" />
+              <span>${val}</span>
+            </label>
+          `).join("")}
+        </div>
+      `;
+      gridContainer.appendChild(div);
+    });
+
+    // Referencias DOM
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const stepSuccess = document.getElementById("stepSuccess");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const step2Badge = document.getElementById("step2Badge");
+    const step2Label = document.getElementById("step2Label");
+    const errorBanner = document.getElementById("errorBanner");
+    const errorMessage = document.getElementById("errorMessage");
+    const btnNext = document.getElementById("btnNext");
+    const btnBack = document.getElementById("btnBack");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const submitText = document.getElementById("submitText");
+    const btnReset = document.getElementById("btnReset");
+    const form = document.getElementById("workshopForm");
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove("hidden");
+      errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideError() {
+      errorBanner.classList.add("hidden");
+      errorMessage.textContent = "";
+    }
+
+    function getRadioValue(name) {
+      const checked = form.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    // Validación y avance de Parte 1 -> Parte 2
+    btnNext.addEventListener("click", () => {
+      hideError();
+      const missing = [];
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const institucion = document.getElementById("institucion").value.trim();
+      const cargo = document.getElementById("cargo").value.trim();
+      const consentimiento = document.getElementById("consentimiento").checked;
+
+      if (!nombre) missing.push("1. Nombre y apellido");
+      if (!correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) missing.push("2. Correo electrónico válido");
+      if (!getRadioValue("sexo")) missing.push("3. Sexo");
+      if (!institucion) missing.push("7. Institución u organización");
+      if (!getRadioValue("tipo_institucion")) missing.push("8. Tipo de institución");
+      if (!cargo) missing.push("9. Cargo o profesión");
+      if (!getRadioValue("nivel_decision")) missing.push("10. Nivel de decisión");
+      if (!consentimiento) missing.push("11. Aceptación de uso de datos");
+
+      if (missing.length > 0) {
+        showError("Falta completar: " + missing.join(", ") + ".");
+        return;
+      }
+
+      step1.classList.add("hidden");
+      step2.classList.remove("hidden");
+      progressFill.style.width = "100%";
+      step2Badge.classList.remove("bg-slate-200", "text-slate-600");
+      step2Badge.classList.add("bg-nature-700", "text-white");
+      step2Label.classList.remove("text-slate-500");
+      step2Label.classList.add("text-slate-900");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Regresar a Parte 1
+    btnBack.addEventListener("click", () => {
+      hideError();
+      step2.classList.add("hidden");
+      step1.classList.remove("hidden");
+      progressFill.style.width = "50%";
+      step2Badge.classList.add("bg-slate-200", "text-slate-600");
+      step2Badge.classList.remove("bg-nature-700", "text-white");
+      step2Label.classList.add("text-slate-500");
+      step2Label.classList.remove("text-slate-900");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Envío final a Google Forms
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const missing = [];
+      if (!getRadioValue("pre_capacitacion")) missing.push("Pregunta 4 (capacitación previa)");
+      GRID_ROWS.forEach((row, idx) => {
+        if (!getRadioValue(row.key)) missing.push(`Fila ${idx + 1} de la cuadrícula`);
+      });
+
+      if (missing.length > 0) {
+        showError("Por favor responde: " + missing.join(", ") + ".");
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      submitText.textContent = "Enviando...";
+
+      const params = new URLSearchParams();
+      const appendIfValue = (key, val) => {
+        if (key && val !== undefined && val !== null && String(val).trim() !== "") {
+          params.append(key, String(val).trim());
+        }
+      };
+
+      appendIfValue("nombre", document.getElementById("nombre").value);
+      appendIfValue("correo", document.getElementById("correo").value);
+      appendIfValue("sexo", getRadioValue("sexo"));
+      appendIfValue("pueblo_indigena", getRadioValue("pueblo_indigena"));
+      appendIfValue("discapacidad", getRadioValue("discapacidad"));
+      appendIfValue("ajustes", document.getElementById("ajustes").value);
+      appendIfValue("institucion", document.getElementById("institucion").value);
+      appendIfValue("tipo_institucion", getRadioValue("tipo_institucion"));
+      appendIfValue("cargo", document.getElementById("cargo").value);
+      appendIfValue("nivel_decision", getRadioValue("nivel_decision"));
+      appendIfValue("consentimiento", document.getElementById("consentimiento").checked ? "Acepto" : "");
+
+      appendIfValue("pre_experiencia", document.getElementById("pre_experiencia").value);
+      appendIfValue("pre_sentimientos", document.getElementById("pre_sentimientos").value);
+      appendIfValue("pre_necesidades", document.getElementById("pre_necesidades").value);
+      appendIfValue("pre_capacitacion", getRadioValue("pre_capacitacion"));
+
+      GRID_ROWS.forEach((row) => {
+        appendIfValue(row.key, getRadioValue(row.key));
+      });
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: params.toString()
+        });
+
+        step2.classList.add("hidden");
+        progressBar.classList.add("hidden");
+        stepSuccess.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        showError("Ocurrió un problema de conexión al enviar tus respuestas. Inténtalo de nuevo.");
+      } finally {
+        btnSubmit.disabled = false;
+        submitText.textContent = "Enviar inscripción y evaluación";
+      }
+    });
+
+    // Reiniciar formulario
+    btnReset.addEventListener("click", () => {
+      form.reset();
+      hideError();
+      stepSuccess.classList.add("hidden");
+      progressBar.classList.remove("hidden");
+      step1.classList.remove("hidden");
+      step2.classList.add("hidden");
+      progressFill.style.width = "50%";
+      step2Badge.classList.add("bg-slate-200", "text-slate-600");
+      step2Badge.classList.remove("bg-nature-700", "text-white");
+      step2Label.classList.add("text-slate-500");
+      step2Label.classList.remove("text-slate-900");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
